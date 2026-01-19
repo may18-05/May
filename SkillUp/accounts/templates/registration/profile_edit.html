@@ -54,5 +54,18 @@
             </a>
         </div>
     </form>
+
+    <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #fee2e2;">
+        <h3 style="color: #b91c1c; font-size: 1.1rem; margin-bottom: 10px;">Danger Zone</h3>
+        <p style="color: #7f1d1d; font-size: 0.85rem; margin-bottom: 15px;">
+            Once you delete your account, all of your data will be permanently removed. This action cannot be undone.
+        </p>
+        <form action="{% url 'accounts:profile_delete' %}" method="post" onsubmit="return confirm('Are you absolutely sure you want to delete your account? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit" style="width: 100%; padding: 12px; background: #fff; color: #dc2626; border: 1px solid #dc2626; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.2s;">
+                Delete Account Permanentlly
+            </button>
+        </form>
+    </div>
 </div>
 {% endblock %}
