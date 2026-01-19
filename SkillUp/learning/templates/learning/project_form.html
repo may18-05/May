@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #1e293b; margin-bottom: 10px;">Create New Assignment</h2>
+        <p style="color: #64748b;">Define a project for your students to complete.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; color: #334155; margin-bottom: 8px;">Assignment Title</label>
+            <input type="text" name="title" required placeholder="e.g., Build a Responsive Landing Page" 
+                   style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; color: #334155; margin-bottom: 8px;">Select Course</label>
+            <select name="course" required style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: white;">
+                {% for course in form.fields.course.queryset %}
+                    <option value="{{ course.id }}">{{ course.title }}</option>
+                {% endfor %}
+            </select>
+            <small style="color: #94a3b8;">Only courses you teach are listed here.</small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; color: #334155; margin-bottom: 8px;">Due Date (Optional)</label>
+            <input type="date" name="due_date" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <label style="display: block; font-weight: 600; color: #334155; margin-bottom: 8px;">Instructions & Description</label>
+            <textarea name="description" rows="6" placeholder="Describe the requirements, tools to use, and how to submit..." 
+                      style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;"></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <button type="submit" style="background: #059669; color: white; padding: 14px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: background 0.2s;">
+                Post Assignment
+            </button>
+            <a href="{% url 'learning:dashboard' %}" style="background: #f1f5f9; color: #475569; padding: 14px; border-radius: 8px; text-decoration: none; text-align: center; font-weight: 600; display: flex; align-items: center; justify-content: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

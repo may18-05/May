@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; padding: 20px;">
+    <header style="margin-bottom: 30px;">
+        <h1 style="margin: 0; color: #1e293b;">Student Submissions</h1>
+        <p style="color: #64748b;">Review project links submitted by your students.</p>
+    </header>
+
+    <div style="background: white; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <th style="padding: 15px; color: #475569;">Student</th>
+                    <th style="padding: 15px; color: #475569;">Project / Course</th>
+                    <th style="padding: 15px; color: #475569;">Submission Link</th>
+                    <th style="padding: 15px; color: #475569;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in submissions %}
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 15px; font-weight: 600;">{{ sub.student.username }}</td>
+                    <td style="padding: 15px;">
+                        <span style="display: block; font-weight: bold;">{{ sub.project.title }}</span>
+                        <small style="color: #64748b;">{{ sub.project.course.title }}</small>
+                    </td>
+                    <td style="padding: 15px;">
+                        <a href="{{ sub.submission_url }}" target="_blank" style="background: #e0e7ff; color: #4338ca; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold;">
+                            Open Project ↗
+                        </a>
+                    </td>
+                    <td style="padding: 15px; color: #94a3b8; font-size: 0.85rem;">{{ sub.submitted_at|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 40px; text-align: center; color: #94a3b8;">
+                        No submissions have been received yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <a href="{% url 'learning:dashboard' %}" style="color: #64748b; text-decoration: none;">← Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

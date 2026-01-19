@@ -1,0 +1,33 @@
+<nav style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: #1e293b; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box;">
+    <div style="font-size: 1.25rem; font-weight: bold;">
+        <a href="{% url 'app:home' %}" style="color: white; text-decoration: none;">SkillTrain</a>
+    </div>
+
+    <div style="display: flex; gap: 20px; align-items: center;">
+        <a href="{% url 'app:home' %}" style="color: #cbd5e1; text-decoration: none;">Home</a>
+        <a href="{% url 'learning:course_list' %}" style="color: #cbd5e1; text-decoration: none;">Browse Courses</a>
+        
+        {% if user.is_authenticated %}
+            {% if user.role|lower == 'expert' %}
+                <a href="{% url 'learning:dashboard' %}" style="color: #818cf8; text-decoration: none; font-weight: bold;">Expert Dashboard</a>
+            {% else %}
+                <a href="{% url 'learning:dashboard' %}" style="color: white; text-decoration: none; font-weight: bold;">My Dashboard</a>
+            {% endif %}
+
+            <a href="{% url 'accounts:profile_edit' %}" style="color: #cbd5e1; text-decoration: none;">My Profile</a>
+
+            <form action="{% url 'accounts:logout' %}" method="post" style="display: inline; margin: 0;">
+                {% csrf_token %}
+                <button type="submit" style="background: #334155; color: white; border: 1px solid #475569; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+                    Logout ({{ user.username }})
+                </button>
+            </form>
+
+        {% else %}
+            <a href="{% url 'accounts:login' %}" style="color: #cbd5e1; text-decoration: none;">Login</a>
+            <a href="{% url 'accounts:signup' %}" style="background: #4f46e5; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-weight: bold;">
+                Join Free
+            </a>
+        {% endif %}
+    </div>
+</nav>

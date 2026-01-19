@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="color: #1e293b;">Upcoming Live Webinars</h1>
+        {% if user.role == 'expert' %}
+            <a href="{% url 'learning:webinar_create' %}" style="background: #059669; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+                + Schedule Webinar
+            </a>
+        {% endif %}
+    </div>
+
+    {% for webinar in webinars %}
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+        <div>
+            <h3 style="margin: 0 0 5px 0; color: #1e293b;">{{ webinar.title }}</h3>
+            <p style="margin: 0; color: #64748b; font-size: 0.9rem;">
+                <strong>Host:</strong> {{ webinar.host.username }} | 
+                <strong>When:</strong> {{ webinar.scheduled_at|date:"F j, Y, g:i a" }}
+            </p>
+        </div>
+        
+        <div>
+            {% if webinar.link %}
+                <a href="{{ webinar.link }}" target="_blank" style="background: #4f46e5; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">Join Session</a>
+            {% else %}
+                <span style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">Link coming soon</span>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center; color: #64748b; padding: 40px;">No webinars scheduled at the moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}

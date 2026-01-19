@@ -1,0 +1,58 @@
+{% extends 'base.html' %}  {% block content %}
+<div class="container" style="max-width: 600px; margin: 0 auto; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px;">
+    <h2 style="text-align: center;">Update Your Digital Profile</h2>
+    <p style="text-align: center; color: #64748b; margin-bottom: 25px;">
+        Keep your skills and bio up to date to get better mentorship.
+    </p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+            <label for="first_name" style="display: block; font-weight: bold; margin-bottom: 5px;">First Name</label>
+            <input type="text" id="first_name" name="first_name" 
+                   value="{{ form.first_name.value|default:'' }}"
+                   style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            {% if form.first_name.errors %}
+                <p style="color: #ef4444; font-size: 0.8rem; margin-top: 5px;">{{ form.first_name.errors.0 }}</p>
+            {% endif %}
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="last_name" style="display: block; font-weight: bold; margin-bottom: 5px;">Last Name</label>
+            <input type="text" id="last_name" name="last_name" 
+                   value="{{ form.last_name.value|default:'' }}"
+                   style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="bio" style="display: block; font-weight: bold; margin-bottom: 5px;">Biography</label>
+            <textarea id="bio" name="bio" rows="4"
+                      style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px;">{{ form.bio.value|default:'' }}</textarea>
+            <small style="color: #64748b;">A brief description of your background and goals.</small>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label for="skills" style="display: block; font-weight: bold; margin-bottom: 5px;">Digital Skills</label>
+            <input type="text" id="skills" name="skills" 
+                   value="{{ form.skills.value|default:'' }}"
+                   placeholder="e.g. Python, SEO, UI Design"
+                   style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px;">
+            <small style="color: #64748b;">Interests or Expertise</small>
+        </div>
+
+        <div style="margin-bottom: 25px; padding: 10px; background: #f8fafc; border-radius: 4px;">
+            <strong>Account Role:</strong> {{ user.get_role_display }}
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-save" style="flex: 1; padding: 12px; background: #4f46e5; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                Save Profile Details
+            </button>
+            <a href="{% url 'app:home' %}" style="flex: 1; text-align: center; padding: 12px; background: #f1f5f9; color: #1e293b; text-decoration: none; border-radius: 4px; font-weight: bold;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
